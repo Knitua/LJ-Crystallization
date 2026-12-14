@@ -4,6 +4,8 @@ Jiangjie Qiu, Yijun Li, Wentao Li and Honghao Chen
 
 This repository accompanies a candidate computer-assisted proof for free ground states of the untruncated planar 12–6 Lennard–Jones potential at zero temperature. The manuscript studies the surface-order energy, the selection of a common crystal orientation and the limiting Wulff shape.
 
+[Read the manuscript (PDF)](Planar_LJ.pdf) · [LaTeX source](main.tex) · [Verification code at the cited revision](https://github.com/Knitua/LJ-Crystallization/tree/e01602b45c5613d33670c6629b4d46332fa258d4)
+
 ## Code availability
 
 The [verification programs and interval certificates](anc/) are distributed with [reproduction instructions](anc/README.txt) and [SHA-256 checksums](anc/SHA256SUMS.txt). The programs verify finite inequalities. The interpolation argument, energy localization, geometric comparison and passage to the limit require mathematical review.
@@ -44,3 +46,14 @@ node lj_check.js
 ```
 
 The reference run reproduced both JSON files byte for byte. The packing upper bound was below 3.18. The three-variable triangle check terminated with 11,723 boxes, including boxes excluded by ordering or the triangle constraints. The net orientation cost bound was at least 1/50.
+
+## Build the manuscript
+
+From the repository root, run XeLaTeX twice to resolve the table of contents and references.
+
+```sh
+xelatex -no-shell-escape -halt-on-error -jobname=Planar_LJ main.tex
+xelatex -no-shell-escape -halt-on-error -jobname=Planar_LJ main.tex
+```
+
+The bibliography is included in `main.tex`. Typesetting and computational verification run separately.
