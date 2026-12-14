@@ -321,7 +321,17 @@ C\varepsilon^2\left(\Delta+\sqrt{\#X\,\Delta}\right)=o(1).%
 
 We used (5) at incomplete vertices. Moving from a face to its vertices costs at most the modulus of continuity of a test function at $2\eps$ per unit mass. This proves convergence of the occupation measures. In particular $|\Omega|=b$ for exact minimizers. \qedm
 
-\paragraph{Fixed windows.} Fix an atomic observation radius and a tolerance. Remove fixed neighbourhoods of $B$ and of edges exceeding a sufficiently small strain threshold. Their macroscopic area vanishes. On the remaining windows, with a fixed buffer, the atoms match a translated rotated lattice or vacuum in both directions. Otherwise a local limit with vanishing errors would have six unit neighbours at every relevant site. Continuing equilateral triangles fills the window, and the covering radius $1/\sqrt3<s_0$ excludes extra sites. In a region of constant limiting label, (7) fixes the rotation while leaving the translation free. Indeed, a face with label outside any fixed tolerance has area at least $c\eps^2$ and affects centres of area at most $C\eps^2$ for fixed radius. Control of the symmetric difference and the $L^1$ error excludes all but a vanishing area of centres. For a blow-up converging to a flat jump, omit an arbitrarily thin strip along the interface and apply the same argument on the two sides.
+\paragraph{Fixed windows.} Fix an atomic radius $L\ge1$ and a tolerance $\eta>0$. For $0<\delta<0.02$ let $B_\delta$ consist of $B$ and the two endpoints of every edge $e$ with $|e|\in I$ and $\big||e|-1\big|>\delta$. Exclude only the centres within atomic distance $H$ of these sites. In macroscopic coordinates the excluded set $D_\varepsilon$ satisfies
+\[
+ \#B_\delta\le \#B+2\delta^{-2}\!\!\sum_{e\in E,\ |e|\in I} (|e|-1)^2,\qquad
+ |D_\varepsilon|\le\pi H^2\eps^2\#B_\delta
+ \le C H^2(1+\delta^{-2})\eps^2\Delta .
+\]
+The last bound follows from (5) and is $O_{H,\delta}(\eps)$ for fixed $H,\delta$. Long edges have incomplete endpoints. We need no bound on their total length.
+
+Take $H>L+4$ and a centre $y$ outside $D_\varepsilon$ and off the face boundaries. In the concentric open disc of atomic radius $L+1$, the union of closed good faces is relatively closed and also relatively open. Indeed all vertices of good faces meeting the disc are complete, so the faces continue across every edge and around every vertex there. If $\ze(y)=0$, this union misses the disc by connectedness. The window is then empty, since any atom in it would be complete and belong to a good face.
+
+If $\ze(y)\ne0$, we claim that for $H$ sufficiently large and $\delta$ sufficiently small, depending only on $L,\eta$, the window matches a translate of the unit triangular lattice of label $\ze(y)$ in both directions within $\eta$. Matches may lie outside the window. Otherwise take failing windows with $H\to\infty$ and $\delta\to0$. Recenter in atomic units and use separation to extract a local limit, retaining the vertices of the central face and its chosen directed edge. In each fixed disc, eventually every site is complete and every side of its six incident faces has length within $\delta$ of one, since all their vertices lie within distance $H$ of the centre. Thus every limiting site has six equilateral incident faces. Continuing from the central face generates the entire lattice, whose covering radius $1/\sqrt3<s_0$ excludes additional sites. The chosen directions converge, so rotations about the centre through angles tending to zero give the limit lattice the successive centre labels. Local convergence on a larger disc contradicts failure. Starting with tolerance $\eta/2$ and rotating about the centre by $O(|q-\ze(y)|)$ gives the same conclusion within $\eta$ for any prescribed unit label $q$ sufficiently close to $\ze(y)$, uniformly for fixed $L,\eta$.
 
 \subsection{Invariance under the separation procedure}
 
@@ -581,7 +591,15 @@ Take $\eps\to0$ before the macroscopic radius $r\to0$. Differentiation of measur
 = a(x)\int_1^2s\rho(s)\,ds .%
 }
 
-Choose a diagonal sequence with $R=r/\eps\to\infty$. By Section 3.2 the failure fractions can simultaneously tend to zero for each fixed integer radius and positive rational tolerance. Before the limit the expression is precisely the average in (17), yielding $a(x)\ge c_i(\nu)$. Equation (12) excludes a negative singular part along the boundary. For constant traces along finitely many straight edges we may add these bounds. For general fields first use the continuous convex minorant below. Appendix E.1 proves equality with it.
+Let $z_x^0(y)=z_i\ind_{\{(y-x)\cdot\nu<0\}}$ be the tangent jump. Fix an atomic radius $L\ge1$ and tolerance $\eta>0$. Write $F_{\varepsilon,r}$ for the macroscopic centres in $x+(C_{2r}\setminus C_r)$ whose windows fail the matching condition of the translation lemma, including windows crossing the line. For $L\eps<r$,
+\[
+ \frac{|F_{\varepsilon,r}|}{r^2}
+ \le C_{L,\eta}\left(\frac{\eps}{r^2}+\frac{\eps}{r}
+ +\frac{1}{r^2}\int_{x+C_{2r}}|\ze(y)-z_x^0(y)|\,dy\right).
+\]
+Indeed, Section 3.2 bounds the excluded area by $C_{L,\eta}\eps$. Crossing windows have centres in a strip of width $2L\eps$ and area $O_L(r\eps)$ in the square. Up to a null set, each remaining failure requires $|\ze(y)-z_x^0(y)|$ to exceed a positive threshold depending only on $L,\eta$.
+
+First let $\eps\to0$ at fixed $r$, using (7), then let $r\downarrow0$ using the planar blow-up. The right-hand side tends to zero in this order. Choose a diagonal sequence preserving the preceding energy limit with $R=r/\eps\to\infty$ and vanishing failure fractions for all integer radii and positive rational tolerances. In atomic coordinates the failing area is then $\eps^{-2}|F_{\varepsilon,r}|=o(R^2)$. The normalised energy test is the average in (17), yielding $a(x)\ge c_i(\nu)$. Equation (12) excludes a negative singular part along the boundary. For constant traces along finitely many straight edges we may add these bounds. For general fields first use the continuous convex minorant below. Appendix E.1 proves equality with it.
 
 \claim{Polygonal recovery.} For any fixed orientation and bounded simple polygon $P_0$ there are tests with
 
@@ -1834,7 +1852,7 @@ E(\lambda S)-F_N^{\mathrm{fr}}
 
 This proves (E9). The last quadratic bound also places every competitor within one above the fixed-spacing minimum at $\lambda=1+O(N^{-1/2})$. Uniform dilation saves at most a bounded energy, whereas local surface motion saves order $\sqrt N$. \qedm
 
-\paragraph{Wider ranges.} Using Section 2 one may lower the cutoff to any fixed $a\in(1/\sqrt3,1]$. Indeed if a competitor has excess $O(\sqrt N)$, Lemma 3 requires only $O(\sqrt N)$ operations. The final set has at least $cN$ nearly unit edges between unedited sites. Apply (5) at threshold $N^{-1/8}$ to discard $O(N^{3/4})$ excessive length errors and $O(\sqrt N)$ incomplete stars. Only $O(\sqrt N)$ final sites were edited and each has boundedly many neighbours. Remaining lengths are $\lambda\sqrt n$ for squared lattice length $n$. If $n\ne1$ then $n\ge3$ and the length is at least $a\sqrt3>1$, impossible for these edges. Thus $\lambda\to1$ and the nonpositive interaction regime applies eventually. Constants may depend on $a$.
+\paragraph{Wider ranges.} Using Section 2 one may lower the cutoff to any fixed $a\in(1/\sqrt3,1]$. Indeed if a competitor has excess $O(\sqrt N)$, Lemma 3 requires only $O(\sqrt N)$ operations. The final set has at least $cN$ nearly unit edges between unedited sites. Apply (5) at threshold $N^{-1/8}$ to discard $O(N^{3/4})$ excessive length errors and $O(\sqrt N)$ incomplete stars. Only $O(\sqrt N)$ final sites were edited. By separation each has boundedly many neighbours within distance $1.02$, so discarding their incident edges of length in $I$ removes only $O(\sqrt N)$ edges. Remaining lengths are $\lambda\sqrt n$ for squared lattice length $n$. If $n\ne1$ then $n\ge3$ and the length is at least $a\sqrt3>1$, impossible for these edges. Thus $\lambda\to1$ and the nonpositive interaction regime applies eventually. Constants may depend on $a$.
 
 If arbitrary vacancies and spacings tending to zero are allowed, every finite configuration can be approximated by sites of successively finer triangular lattices with convergent pair energies. The corresponding infimum equals the free minimum. A strict gap cannot hold for completely unrestricted spacings.
 
