@@ -15,11 +15,17 @@ calculation also uses NumPy 1.26.4. The second implementation uses Node.js.
 To check the two supplied enclosures and the numerical surface estimates:
 
     python audit.py shifted224.json shifted320.json
+    python test_audit.py
     python bounds.py
 
 The audit reads the recorded bounds and checks coverage and selected
 margins. A full verification also requires regenerating the Appendix A
 certificates. Use separate output names to preserve the supplied files.
+
+The regression tests check both originals and 14 corrupted copies per
+precision in memory. They cover missing tail records, incorrect interval
+starts and endpoints, incomplete bounds and inconsistent leaf counts.
+No certificate is modified on disk.
 
     python shifted.py --bits 224 --out rerun224.json
     python shifted.py --bits 320 --out rerun320.json

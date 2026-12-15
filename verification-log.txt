@@ -1,0 +1,70 @@
+Planar Lennard-Jones verification materials 1.0.0
+Rerun on 15 December 2026
+
+All commands below exited successfully. This run checks the finite
+inequalities and certificate coverage. The analytic and geometric
+arguments in the manuscript require separate review.
+
+Inputs and environment
+----------------------
+Manuscript revision     24ee7ebf8a3ee377bea6723207fb224717eed663
+Original computations   e01602b45c5613d33670c6629b4d46332fa258d4
+Git tree of anc/        7671513c6d2a1baa0706c95eaef47c22e155cc07
+Platform                Windows 11, x86-64
+Python                  3.12.10 with assertions enabled
+python-flint            0.9.0 (FLINT 3.6.0)
+NumPy                   1.26.4
+Node.js                 24.18.0
+
+Commands and results from anc/
+------------------------------
+sha256sum -c SHA256SUMS.txt
+    All 10 entries matched.
+
+python audit.py shifted224.json shifted320.json
+python test_audit.py -v
+    Both certificates passed the contact coverage and Taylor margin
+    checks. The common Taylor margin exceeded 0.15.
+    The audit rejected all 14 corruptions at each precision (28 total).
+    The surface check gave a Taylor cost coefficient below 1500 and
+    a saving greater than 1/2000000 per unit length.
+
+python bounds.py
+    Ten-shell sum scaled by 10^6     1453487
+    Short upper bound                1.4988497917307475
+    Full upper bound with tail       1.4654380875553035 < 22/15
+    Net orientation cost             at least 1/50
+
+python shifted.py --bits 224 --out rerun224.json
+python shifted.py --bits 320 --out rerun320.json
+python audit.py rerun224.json rerun320.json
+    Both regenerated records passed. The following counts and displayed
+    tail estimates agreed at both precisions.
+    Profile leaves by side           130, 142
+    Margin cells (left, jet, right, outer)   1163, 3, 577, 114
+
+    Start    Side 0                  Side 1                  Barrier
+    29/2     0.0009203425769877553   0.001147774072076593    0.0043095
+    23       4.654368160398493e-06   5.74433249647743e-06    7.7571e-05
+
+cmp shifted224.json rerun224.json
+    Identical, 403679 bytes per file. Both files have SHA-256
+    76b37bda5d311261073f03935bf41eed922a667f53ead084eea16fd827385a0f
+
+cmp shifted320.json rerun320.json
+    Identical, 468125 bytes per file. Both files have SHA-256
+    e0ed553aa8394de4eed8ac051598146ef35898c01187b1c10d9a0082904a071b
+
+python packing_check.py
+    Combined upper bound 2677927145145986528997/844072380199772500000
+    is below 3.18.
+
+python flux.py
+    All six central cases passed. The outer check used 29 one-dimensional
+    intervals and 11723 three-dimensional terminal boxes, including boxes
+    excluded by ordering or the triangle constraints.
+
+node lj_check.js
+    The independent implementation completed A, B, C1, C2 and G.
+    It reproduced the profile and margin counts, the exact packing bound,
+    the 11723 terminal boxes and the net orientation cost bound of 1/50.

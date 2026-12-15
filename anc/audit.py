@@ -12,10 +12,16 @@ def ball(x):
     x=Q(x)
     return arb(fmpq(x.numerator,x.denominator))
 def check(name):
-    data=json.loads(Path(name).read_bytes())
-    assert data["passed"]
+    check_record(json.loads(Path(name).read_bytes()))
+    print("PASS",name, "full contact cover, common Taylor margin > 0.15")
+
+def check_record(data):
+    assert data["passed"] is True
     assert arb(data["fourier_origin"])>ball(".58")
-    assert [sum(x["leaves"] for x in data["profiles"] if x["side"]==side) for side in [0,1]]==[130,142]
+    for row in data["profiles"]:
+        assert row["side"] in (0,1), "unexpected profile side"
+        assert row["leaves"] == len(row["cover"]) > 0, "invalid profile leaf count"
+    assert [sum(len(x["cover"]) for x in data["profiles"] if x["side"]==side) for side in [0,1]]==[130,142]
     for side in [0,1]:
         edge=Q("1.31")**2 if not side else Q(".001")
         nodes=[1,3,4,7,9,12,13] if side else [3,4,7,9,12,13]
@@ -33,8 +39,10 @@ def check(name):
         assert edge==Q("14.5") and not nodes
     arr=data["margins"]
     assert [len(a["cover"]) for a in arr]==[1163,3,577,114]
-    domain=[(".855",".999"),(".999","1.001"),("1.001","1.31"),("1.2091","1.31")]
-    for row,(l,h) in zip(arr,domain):
+    domain=[("left",".855",".999"),("jet",".999","1.001"),
+            ("right","1.001","1.31"),("outer","1.2091","1.31")]
+    for row,(kind,l,h) in zip(arr,domain,strict=True):
+        assert row["kind"]==kind and Q(row["left"])==Q(l)**2 and Q(row["right"])==Q(h)**2
         edge=Q(l)**2
         for a,b,m in row["cover"]:
             assert edge==Q(a)<Q(b) and arb(m)>0
@@ -47,11 +55,15 @@ def check(name):
     # Above 1 the comparison weight D(s)=s^4 (1+sqrt(s))^2 exp(-pi*sigma*s)
     # increases. Each curvature bound controls the whole subsegment to its right.
     assert 4/Q("1.001")**2>Q(22,7)*Q(".34")
-    # Check the displayed tail bounds, including the short transition at s=23.
-    for row,cap,lo in zip(data["tails"],[".00115",".0000058"],[".00430",".0000775"]):
-        assert all(arb(x)<ball(cap) for x in row["half"])
+    # Each start has two bounds, one for each side. Never accept a partial cover.
+    expected=[(Q(29,2),".00115",".00430"), (Q(23),".0000058",".0000775")]
+    tails=data["tails"]
+    assert len(tails)==len(expected), "expected exactly two tail records"
+    for row,(start,cap,lo) in zip(tails,expected,strict=True):
+        assert Q(row["from_s"])==start, "unexpected tail start"
+        assert isinstance(row["half"],list) and len(row["half"])==2, "expected both tail bounds"
+        assert all(0<arb(x)<ball(cap) for x in row["half"])
         assert arb(row["barrier"])>ball(lo)
-    print("PASS",name, "full contact cover, common Taylor margin > 0.15")
 def surface():
     # Positive normal flux missing from bonds longer than the moving strip.
     a0,a1=Q("1.06091"),Q("1.061")
